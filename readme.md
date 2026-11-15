@@ -1,47 +1,41 @@
-# AI-Based Internship Recommendation Engine
+# InternMatch AI — Internship Recommendation Engine
 
-## Project Overview
+A full-stack academic demonstration MVP using React, FastAPI, SQLite and scikit-learn.
 
-An AI-powered internship recommendation system
-designed to recommend suitable internship opportunities
-to students based on their profiles, skills,
-qualifications, interests and preferences.
+## Important data disclaimer
+The included internship records are illustrative sample data created for demonstration. They are not verified or live PM Internship Scheme vacancies. Do not present them as official opportunities.
 
-## Objectives
+## Features
+- Student profile form
+- Internship dataset
+- Degree, branch and minimum-stipend eligibility filtering
+- TF-IDF text similarity with cosine similarity
+- Hybrid weighted ranking and explanation
+- SQLite storage of submitted profiles
+- FastAPI Swagger docs at `/docs`
 
-- Create student profiles.
-- Store internship opportunities.
-- Analyse student skills and interests.
-- Match students with suitable internships.
-- Rank and display personalised recommendations.
+## Run backend (PowerShell)
+```powershell
+cd backend
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload
+```
 
-## Proposed Tech Stack
+## Run frontend (open a second terminal)
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+Open http://localhost:5173.
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
-- React.js
+## Ranking design (initial demo weights)
+- Skills overlap: 45%
+- TF-IDF text similarity: 35%
+- Location compatibility: 10%
+- Interest/sector match: 10%
 
-### Backend
-- Python
-- FastAPI
-
-### Database
-- PostgreSQL
-
-### AI and Machine Learning
-- Pandas
-- NumPy
-- Scikit-learn
-- Sentence Transformers
-
-### Development Tools
-- Git
-- GitHub
-- VS Code
-- Postman
-
-## Project Status
-
-Development environment setup.
+These are initial hand-set weights, not learned or optimised weights. Compatibility scores are not probabilities of selection.

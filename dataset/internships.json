@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "title": "AI / ML Intern",
+    "company": "DemoTech Labs",
+    "sector": "artificial intelligence",
+    "location": "Bengaluru",
+    "stipend": 12000,
+    "duration": "3 months",
+    "description": "Assist with machine learning experiments, data preparation, model evaluation and Python-based AI prototypes.",
+    "skills": [
+      "Python",
+      "Machine Learning",
+      "Pandas",
+      "NumPy"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "AIML",
+      "CSE",
+      "ISE",
+      "Any"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Data Analytics Intern",
+    "company": "DataBridge Demo",
+    "sector": "data analytics",
+    "location": "Bengaluru",
+    "stipend": 10000,
+    "duration": "2 months",
+    "description": "Clean datasets, create dashboards, analyse trends and communicate insights using Python and data visualisation.",
+    "skills": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "Data Analysis"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "AIML",
+      "CSE",
+      "ISE",
+      "Any"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Frontend Developer Intern",
+    "company": "WebNova Demo",
+    "sector": "web development",
+    "location": "Remote",
+    "stipend": 8000,
+    "duration": "3 months",
+    "description": "Build responsive user interfaces, reusable components and accessible web pages using modern JavaScript tools.",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "AIML",
+      "CSE",
+      "ISE",
+      "Any"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Cybersecurity Intern",
+    "company": "CyberShield Demo",
+    "sector": "cybersecurity",
+    "location": "Hyderabad",
+    "stipend": 11000,
+    "duration": "3 months",
+    "description": "Support security assessments, basic vulnerability analysis, network monitoring and documentation.",
+    "skills": [
+      "Networking",
+      "Python",
+      "Linux",
+      "Cybersecurity"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "CSE",
+      "ISE",
+      "ECE",
+      "AIML",
+      "Any"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Cloud Engineering Intern",
+    "company": "CloudPath Demo",
+    "sector": "cloud computing",
+    "location": "Bengaluru",
+    "stipend": 15000,
+    "duration": "4 months",
+    "description": "Learn cloud infrastructure, deployment automation, Linux administration and container-based workflows.",
+    "skills": [
+      "AWS",
+      "Linux",
+      "Docker",
+      "Python"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "CSE",
+      "ISE",
+      "AIML",
+      "ECE",
+      "Any"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Business Data Intern",
+    "company": "InsightWorks Demo",
+    "sector": "business analytics",
+    "location": "Mumbai",
+    "stipend": 9000,
+    "duration": "2 months",
+    "description": "Prepare reports, analyse business datasets and use spreadsheets and SQL to support decisions.",
+    "skills": [
+      "Excel",
+      "SQL",
+      "Data Analysis",
+      "Communication"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "B.Com",
+      "Any"
+    ],
+    "eligible_branches": [
+      "Any"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "NLP Research Intern",
+    "company": "LanguageAI Demo",
+    "sector": "artificial intelligence",
+    "location": "Remote",
+    "stipend": 13000,
+    "duration": "3 months",
+    "description": "Explore natural language processing, text classification, embeddings and evaluation of language models.",
+    "skills": [
+      "Python",
+      "NLP",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "AIML",
+      "CSE",
+      "ISE",
+      "Any"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "IoT Systems Intern",
+    "company": "SmartSystems Demo",
+    "sector": "internet of things",
+    "location": "Pune",
+    "stipend": 10000,
+    "duration": "3 months",
+    "description": "Prototype connected devices, collect sensor readings and build simple data monitoring applications.",
+    "skills": [
+      "C++",
+      "Python",
+      "IoT",
+      "Embedded Systems"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "ECE",
+      "EEE",
+      "AIML",
+      "Any"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Database Intern",
+    "company": "QueryWorks Demo",
+    "sector": "database engineering",
+    "location": "Bengaluru",
+    "stipend": 9500,
+    "duration": "2 months",
+    "description": "Design relational tables, write SQL queries, validate data and learn database optimisation basics.",
+    "skills": [
+      "SQL",
+      "PostgreSQL",
+      "Database Design",
+      "Python"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "CSE",
+      "ISE",
+      "AIML",
+      "Any"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "UI / UX Design Intern",
+    "company": "PixelCraft Demo",
+    "sector": "design",
+    "location": "Remote",
+    "stipend": 7000,
+    "duration": "2 months",
+    "description": "Create wireframes, user flows and interface prototypes, and conduct basic usability reviews.",
+    "skills": [
+      "Figma",
+      "UI Design",
+      "UX Research",
+      "Communication"
+    ],
+    "eligible_degrees": [
+      "Any"
+    ],
+    "eligible_branches": [
+      "Any"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Software Testing Intern",
+    "company": "QualityFirst Demo",
+    "sector": "software engineering",
+    "location": "Chennai",
+    "stipend": 8500,
+    "duration": "3 months",
+    "description": "Write test cases, report defects, validate web applications and learn software quality practices.",
+    "skills": [
+      "Python",
+      "Testing",
+      "Java",
+      "Communication"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "CSE",
+      "ISE",
+      "AIML",
+      "Any"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Green Energy Data Intern",
+    "company": "GreenGrid Demo",
+    "sector": "sustainability",
+    "location": "Bengaluru",
+    "stipend": 10500,
+    "duration": "3 months",
+    "description": "Analyse renewable energy datasets, prepare visual reports and explore data-driven sustainability projects.",
+    "skills": [
+      "Python",
+      "Data Analysis",
+      "Excel",
+      "Pandas"
+    ],
+    "eligible_degrees": [
+      "B.E.",
+      "B.Tech",
+      "Any"
+    ],
+    "eligible_branches": [
+      "AIML",
+      "CSE",
+      "ISE",
+      "EEE",
+      "Any"
+    ]
+  }
+]
