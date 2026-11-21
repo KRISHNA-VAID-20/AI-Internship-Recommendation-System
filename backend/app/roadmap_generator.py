@@ -189,6 +189,55 @@ SKILL_LEARNING_CONTENT: Dict[str, Dict] = {
         "exercises": ["Draft technical design RFC for a new feature", "Write clear bug report with reproduction steps", "Prepare 5-minute technical presentation on a project"],
         "mini_project": "Technical Architecture Whitepaper & Presentation",
         "resources": [{"title": "Google Technical Writing Courses", "url": "https://developers.google.com/tech-writing"}]
+    },
+    "Computer Vision": {
+        "weekly_hours": 12,
+        "topics": ["Image representation, convolutions, filtering, edge detection", "YOLO & SSD architectures for real-time object detection", "Semantic segmentation, OpenCV pipelines, and edge optimization"],
+        "exercises": ["Implement real-time webcam face detector", "Train custom YOLO object detector on traffic signs", "Perform semantic mask segmentation on medical images"],
+        "mini_project": "Autonomous Vehicle Real-Time Perception System",
+        "resources": [{"title": "OpenCV Tutorials", "url": "https://docs.opencv.org/"}]
+    },
+    "PyTorch": {
+        "weekly_hours": 10,
+        "topics": ["Tensors, Autograd, computation graphs", "Custom nn.Module architectures, loss functions, optimizers", "Dataset loaders, distributed training, TorchScript export"],
+        "exercises": ["Train a CNN on CIFAR-10 from scratch", "Implement custom learning rate scheduler", "Export trained model to ONNX runtime"],
+        "mini_project": "Production-Grade PyTorch Neural Classifier & Inference API",
+        "resources": [{"title": "PyTorch Official Tutorials", "url": "https://pytorch.org/tutorials/"}]
+    },
+    "TypeScript": {
+        "weekly_hours": 8,
+        "topics": ["Static typing, interfaces, type aliases, union & intersection types", "Generics, utility types (Partial, Pick, Record), type narrowing", "Configuring tsconfig, strict mode, integrating with React"],
+        "exercises": ["Refactor vanilla JavaScript utility library to strictly-typed TypeScript", "Create fully type-safe API client wrapper with generic responses", "Build type-safe React forms with discriminated unions"],
+        "mini_project": "Type-Safe Full-Stack SaaS Application Architecture",
+        "resources": [{"title": "TypeScript Handbook", "url": "https://www.typescriptlang.org/docs/"}]
+    },
+    "Node.js": {
+        "weekly_hours": 10,
+        "topics": ["Event loop, asynchronous non-blocking I/O, streams, buffers", "Express framework, routing, middleware pipelines, error handlers", "Authentication (JWT), bcrypt password hashing, database ORM"],
+        "exercises": ["Build a streaming file upload server with progress tracking", "Implement token-based JWT authentication middleware", "Design high-performance REST API with rate-limiting"],
+        "mini_project": "Enterprise RESTful Microservice with Authentication & Testing",
+        "resources": [{"title": "Node.js Official Documentation", "url": "https://nodejs.org/docs/latest/api/"}]
+    },
+    "FastAPI": {
+        "weekly_hours": 8,
+        "topics": ["Async endpoints, Pydantic data validation schemas, type hints", "Dependency Injection, middleware, CORS, background tasks", "OpenAPI docs generation, automated testing with TestClient"],
+        "exercises": ["Build CRUD API with Pydantic request & response validation", "Implement custom authentication dependency checking JWT tokens", "Write automated pytest test suite for asynchronous endpoints"],
+        "mini_project": "High-Throughput Machine Learning Inference Microservice",
+        "resources": [{"title": "FastAPI Official Documentation", "url": "https://fastapi.tiangolo.com/"}]
+    },
+    "Kubernetes": {
+        "weekly_hours": 10,
+        "topics": ["Pods, Deployments, ReplicaSets, Services (ClusterIP, NodePort, LoadBalancer)", "ConfigMaps, Secrets, Ingress controllers, Helm charts", "Horizontal Pod Autoscaling (HPA), rolling updates, health probes"],
+        "exercises": ["Deploy containerized web app to local Minikube cluster", "Configure Ingress routing with TLS termination", "Set up autoscaling deployment triggered by CPU utilization"],
+        "mini_project": "Production Multi-Tier Microservice Deployment on Kubernetes",
+        "resources": [{"title": "Kubernetes Official Tutorials", "url": "https://kubernetes.io/docs/tutorials/"}]
+    },
+    "Power BI": {
+        "weekly_hours": 8,
+        "topics": ["Power Query data transformation, data modeling, star schemas", "DAX calculations (CALCULATE, RELATED, time intelligence functions)", "Interactive dashboard design, drill-throughs, executive reports"],
+        "exercises": ["Clean multi-source CSV financial datasets in Power Query", "Write DAX measures for Year-over-Year revenue growth", "Create executive KPI dashboard with dynamic date filters"],
+        "mini_project": "Executive Business Intelligence & Financial Performance Dashboard",
+        "resources": [{"title": "Microsoft Power BI Documentation", "url": "https://learn.microsoft.com/en-us/power-bi/"}]
     }
 }
 

@@ -118,7 +118,8 @@ def run_tests():
     assert res4 is not None
     assert "Python" in res4["matched_skills"]
     assert "Machine Learning" in res4["matched_skills"]
-    assert res4["skill_score"] == 50.0  # 2 of 4 matched via normalization!
+    expected_score = round((2 / len(ai_internship["skills"])) * 100, 1)
+    assert res4["skill_score"] == expected_score  # 2 matched via normalization!
     print("  -> Passed: Aliases 'py' and 'ml' properly resolved to 'Python' and 'Machine Learning'.")
 
     # ------------------------------------------------------------------

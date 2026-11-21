@@ -52,6 +52,24 @@ SKILL_TAXONOMY: Dict[str, Dict] = {
         "related": ["Machine Learning", "Deep Learning", "Python", "LLMs"],
         "prerequisites": ["Python", "Machine Learning"]
     },
+    "Computer Vision": {
+        "category": "Machine Learning & AI",
+        "aliases": ["computer vision", "cv", "image processing", "opencv", "object detection"],
+        "related": ["Deep Learning", "Machine Learning", "Python", "PyTorch"],
+        "prerequisites": ["Python", "Deep Learning"]
+    },
+    "PyTorch": {
+        "category": "Machine Learning & AI",
+        "aliases": ["pytorch", "torch"],
+        "related": ["Deep Learning", "Machine Learning", "Python"],
+        "prerequisites": ["Python", "Deep Learning"]
+    },
+    "TensorFlow": {
+        "category": "Machine Learning & AI",
+        "aliases": ["tensorflow", "tf", "keras"],
+        "related": ["Deep Learning", "Machine Learning", "Python"],
+        "prerequisites": ["Python", "Deep Learning"]
+    },
 
     # Data Science & Analytics
     "Data Analysis": {
@@ -75,8 +93,26 @@ SKILL_TAXONOMY: Dict[str, Dict] = {
     "Excel": {
         "category": "Data Science & Analytics",
         "aliases": ["excel", "ms excel", "microsoft excel", "spreadsheets"],
-        "related": ["Data Analysis", "SQL", "PowerBI"],
+        "related": ["Data Analysis", "SQL", "Power BI"],
         "prerequisites": []
+    },
+    "Data Visualization": {
+        "category": "Data Science & Analytics",
+        "aliases": ["data visualization", "data visualisation", "dataviz", "matplotlib", "seaborn", "tableau"],
+        "related": ["Python", "Pandas", "Data Analysis", "Power BI"],
+        "prerequisites": ["Data Analysis"]
+    },
+    "Power BI": {
+        "category": "Data Science & Analytics",
+        "aliases": ["power bi", "powerbi", "ms power bi", "power-bi"],
+        "related": ["Data Analysis", "Excel", "SQL", "Data Visualization"],
+        "prerequisites": ["Excel"]
+    },
+    "Spark": {
+        "category": "Data Science & Analytics",
+        "aliases": ["spark", "apache spark", "pyspark"],
+        "related": ["Python", "SQL", "Big Data", "Hadoop"],
+        "prerequisites": ["Python", "SQL"]
     },
 
     # Databases & Storage
@@ -118,6 +154,24 @@ SKILL_TAXONOMY: Dict[str, Dict] = {
         "related": ["JavaScript", "HTML", "CSS", "Frontend Development"],
         "prerequisites": ["JavaScript", "HTML", "CSS"]
     },
+    "TypeScript": {
+        "category": "Web & Frontend",
+        "aliases": ["typescript", "ts"],
+        "related": ["JavaScript", "React", "Node.js"],
+        "prerequisites": ["JavaScript"]
+    },
+    "Node.js": {
+        "category": "Web & Frontend",
+        "aliases": ["node.js", "nodejs", "node js", "node"],
+        "related": ["JavaScript", "Express", "Backend"],
+        "prerequisites": ["JavaScript"]
+    },
+    "FastAPI": {
+        "category": "Web & Frontend",
+        "aliases": ["fastapi", "fast api", "rest api"],
+        "related": ["Python", "Backend", "Docker"],
+        "prerequisites": ["Python"]
+    },
 
     # Cloud, DevOps & Systems
     "Linux": {
@@ -131,6 +185,18 @@ SKILL_TAXONOMY: Dict[str, Dict] = {
         "aliases": ["docker", "containerization", "containers"],
         "related": ["Linux", "Kubernetes", "DevOps"],
         "prerequisites": ["Linux"]
+    },
+    "Kubernetes": {
+        "category": "Cloud, DevOps & Systems",
+        "aliases": ["kubernetes", "k8s"],
+        "related": ["Docker", "Linux", "Cloud", "DevOps"],
+        "prerequisites": ["Docker", "Linux"]
+    },
+    "Kafka": {
+        "category": "Cloud, DevOps & Systems",
+        "aliases": ["kafka", "apache kafka", "event streaming", "message queues"],
+        "related": ["Java", "Python", "Microservices", "Docker"],
+        "prerequisites": ["Java"]
     },
     "AWS": {
         "category": "Cloud, DevOps & Systems",
@@ -161,6 +227,12 @@ SKILL_TAXONOMY: Dict[str, Dict] = {
         "aliases": ["iot", "internet of things", "smart devices"],
         "related": ["Embedded Systems", "Networking", "Python"],
         "prerequisites": ["Embedded Systems"]
+    },
+    "ROS": {
+        "category": "Hardware & Systems",
+        "aliases": ["ros", "robot operating system", "robotics", "ros2"],
+        "related": ["C++", "Python", "Linux", "Embedded Systems"],
+        "prerequisites": ["C++", "Linux"]
     },
 
     # Testing & Quality

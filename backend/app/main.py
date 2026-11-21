@@ -20,6 +20,7 @@ from backend.app.explanation_engine import generate_recommendation_explanation
 from backend.app.what_if_simulator import simulate_skill_acquisition
 from backend.app.roadmap_generator import generate_learning_roadmap
 from backend.app.database import init_db, get_db_connection, DB_FILE
+from backend.app.model_engine import model_engine
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_FILE = ROOT / "dataset" / "internships.json"
@@ -75,6 +76,7 @@ class ProgressRequest(BaseModel):
 @app.on_event("startup")
 def startup():
     init_db()
+    model_engine.load_or_train()
 
 
 def load_internships() -> List[Dict[str, Any]]:
@@ -85,6 +87,13 @@ def load_internships() -> List[Dict[str, Any]]:
 
 
 def calculate_text_similarity(student: StudentProfile, internship: Dict[str, Any]) -> float:
+    # Use trained corpus-wide TF-IDF model engine for genuine Inverse Document Frequency weights
+    item_id = internship.get("id")
+    if item_id is not None:
+        sim = model_engine.get_text_similarity(student, item_id)
+        if sim > 0:
+            return sim
+
     student_text = " ".join(
         [student.branch, student.degree] + student.skills + student.interests
     )
@@ -218,6 +227,23 @@ def internships():
     return {"count": len(data), "internships": data, "data_source": "illustrative_demo_data"}
 
 
+@app.get("/api/model/status")
+def model_status():
+    """
+    Returns corpus-wide ML model training metrics and learned vocabulary statistics.
+    """
+    return model_engine.get_model_status()
+
+
+@app.post("/api/model/retrain")
+def retrain_model():
+    """
+    Triggers re-training of the corpus-wide TF-IDF vectorizer across current internships.
+    """
+    metrics = model_engine.train()
+    return {"message": "Model re-trained successfully", "metrics": metrics}
+
+
 @app.get("/api/skills")
 def list_skills():
     """
@@ -243,7 +269,7 @@ def recommend(profile: StudentProfile):
             ranked.append(result)
 
     ranked.sort(key=lambda x: x["compatibility_score"], reverse=True)
-    top_matches = ranked[:5]
+    top_matches = ranked[:15]
 
     with get_db_connection() as con:
         cursor = con.execute(
