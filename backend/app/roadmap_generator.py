@@ -4,7 +4,10 @@ Builds structured, prerequisite-aware multi-week learning roadmaps for missing s
 """
 
 from typing import Dict, List, Any, Optional
-from backend.app.skill_normalizer import normalize_skill, normalize_skills, get_prerequisites
+try:
+    from backend.app.skill_normalizer import normalize_skill, normalize_skills, get_prerequisites
+except ImportError:
+    from app.skill_normalizer import normalize_skill, normalize_skills, get_prerequisites
 
 # Detailed syllabus, practical tasks, projects, and resources per skill
 SKILL_LEARNING_CONTENT: Dict[str, Dict] = {

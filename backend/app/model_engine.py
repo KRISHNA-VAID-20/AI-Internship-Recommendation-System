@@ -56,17 +56,19 @@ class RecommendationModelEngine:
         loc = getattr(student, "preferred_location", "")
         return f"{degree} {branch} {skills} {interests} {loc}"
 
-    def train(self, dataset_path: Optional[Path] = None) -> Dict[str, Any]:
+    def train(self, dataset_path: Optional[Path] = None, internships: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
         """
         Trains the TF-IDF vectorizer across the entire internship corpus.
         Learns true Inverse Document Frequency (IDF) weights across all available roles.
+        Accepts either an explicit in-memory list of internships or reads from dataset_path.
         """
-        path = dataset_path or DATA_FILE
-        if not path.exists():
-            raise FileNotFoundError(f"Internship dataset not found at {path}")
+        if internships is None:
+            path = dataset_path or DATA_FILE
+            if not path.exists():
+                raise FileNotFoundError(f"Internship dataset not found at {path}")
 
-        with path.open(encoding="utf-8") as f:
-            internships = json.load(f)
+            with path.open(encoding="utf-8") as f:
+                internships = json.load(f)
 
         if not internships:
             raise ValueError("Dataset is empty. Cannot train recommendation model.")

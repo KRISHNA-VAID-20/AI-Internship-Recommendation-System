@@ -7,7 +7,10 @@ exact improvements to the specific hypothetical skills added.
 
 from copy import deepcopy
 from typing import Dict, List, Any, Optional
-from backend.app.skill_normalizer import normalize_skill, normalize_skills
+try:
+    from backend.app.skill_normalizer import normalize_skill, normalize_skills
+except ImportError:
+    from app.skill_normalizer import normalize_skill, normalize_skills
 
 
 def simulate_skill_acquisition(

@@ -5,7 +5,10 @@ missing skills, match percentages, and prioritized skill gaps (High / Medium / L
 """
 
 from typing import Dict, List, Any, Optional
-from backend.app.skill_normalizer import normalize_skill, normalize_skills, get_prerequisites
+try:
+    from backend.app.skill_normalizer import normalize_skill, normalize_skills, get_prerequisites
+except ImportError:
+    from app.skill_normalizer import normalize_skill, normalize_skills, get_prerequisites
 
 
 def _assign_skill_priority(skill: str, internship: Dict[str, Any]) -> Dict[str, str]:

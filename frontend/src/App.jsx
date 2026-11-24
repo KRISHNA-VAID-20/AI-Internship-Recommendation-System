@@ -85,6 +85,7 @@ export default function App() {
   const [locationFilter, setLocationFilter] = useState("Any location");
   const [sectorFilter, setSectorFilter] = useState("All sectors");
   const [saved, setSaved] = useState([]);
+  const [applied, setApplied] = useState([]);
   const [selectedJob, setSelectedJob] = useState(null);
   const [activeNav, setActiveNav] = useState("Find Internships");
   const [usingDemo, setUsingDemo] = useState(false);
@@ -105,6 +106,89 @@ export default function App() {
   const [weeklyStudyHours, setWeeklyStudyHours] = useState(10);
 
   const [viewAllVacancies, setViewAllVacancies] = useState(false);
+  const [allVacanciesList, setAllVacanciesList] = useState([]);
+  const [liveStatus, setLiveStatus] = useState(null);
+  const [syncingFeed, setSyncingFeed] = useState(false);
+  const [filterTab, setFilterTab] = useState("all"); // "all", "live", "pm_scheme", "applied"
+
+  const fetchLiveStatus = async () => {
+    try {
+      const res = await fetch(`${API}/api/internships/live-status`);
+      if (res.ok) {
+        const data = await res.json();
+        setLiveStatus(data);
+      }
+    } catch (e) {
+      console.warn("Failed to fetch live sync status:", e);
+    }
+  };
+
+  const fetchAllVacancies = async () => {
+    try {
+      const res = await fetch(`${API}/api/internships`);
+      if (res.ok) {
+        const data = await res.json();
+        setAllVacanciesList(data.internships || []);
+      }
+    } catch (e) {
+      console.warn("Failed to load all vacancies:", e);
+    }
+  };
+
+  const handleSyncFeed = async () => {
+    setSyncingFeed(true);
+    try {
+      const res = await fetch(`${API}/api/internships/sync`, { method: "POST" });
+      if (res.ok) {
+        await fetchLiveStatus();
+        await fetchAllVacancies();
+        await fetchRecommendations();
+      }
+    } catch (e) {
+      console.error("Live sync failed:", e);
+    } finally {
+      setSyncingFeed(false);
+    }
+  };
+
+  // Load existing student applications from SQLite
+  useEffect(() => {
+    if (online) {
+      fetch(`${API}/api/applications/${encodeURIComponent(profile.name)}`)
+        .then(r => r.json())
+        .then(d => {
+          if (d.applications) {
+            setApplied(d.applications.map(a => a.internship_id));
+          }
+        })
+        .catch(() => {});
+    }
+  }, [online, profile.name]);
+
+  const handleApply = async (job, e) => {
+    e?.stopPropagation();
+    const targetUrl = job.apply_url || "https://pminternship.mca.gov.in/";
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+
+    if (!applied.includes(job.id)) {
+      setApplied(prev => [...prev, job.id]);
+    }
+
+    if (online && typeof job.id === "number") {
+      try {
+        await fetch(`${API}/api/apply`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            student_name: profile.name,
+            internship_id: job.id
+          })
+        });
+      } catch (err) {
+        console.error("Failed to record application:", err);
+      }
+    }
+  };
 
   // Auto-fetch recommendations using current profile
   const fetchRecommendations = async (customProfile) => {
@@ -153,6 +237,8 @@ export default function App() {
           .then(r => r.json())
           .then(d => setTaxonomy(d.skills || []))
           .catch(() => {});
+        fetchLiveStatus();
+        fetchAllVacancies();
         // Automatically populate live recommendations from trained ML backend on initial load!
         fetchRecommendations(initialProfile);
       })
@@ -172,14 +258,15 @@ export default function App() {
   const jobs = useMemo(() => {
     let source;
     if (viewAllVacancies) {
-      source = liveInternshipsData.map(job => {
+      const fullList = allVacanciesList.length > 0 ? allVacanciesList : liveInternshipsData;
+      source = fullList.map(job => {
         const match = results.find(r => r.id === job.id);
         return match || {
           ...job,
           compatibility_score: "—",
-          matched_skills: job.skills.slice(0, 2),
-          missing_skills: job.skills.slice(2),
-          explanation: [`Live authentic vacancy in ${job.sector} sector at ${job.company}`]
+          matched_skills: (job.skills || []).slice(0, 2),
+          missing_skills: (job.skills || []).slice(2),
+          explanation: [`Live opportunity in ${job.sector} sector at ${job.company}`]
         };
       });
     } else {
@@ -187,13 +274,18 @@ export default function App() {
     }
 
     return source.filter(job => {
+      // Tab filter
+      if (filterTab === "live" && !job.is_live) return false;
+      if (filterTab === "pm_scheme" && !job.is_pm_scheme) return false;
+      if (filterTab === "applied" && !applied.includes(job.id)) return false;
+
       const text = `${job.title} ${job.company} ${job.sector} ${job.description} ${(job.matched_skills || []).join(" ")}`.toLowerCase();
       const q = query.trim().toLowerCase();
       const locationOK = locationFilter === "Any location" || (job.location || "").toLowerCase().includes(locationFilter.toLowerCase());
       const sectorOK = sectorFilter === "All sectors" || (job.sector || "").toLowerCase().includes(sectorFilter.toLowerCase());
       return (!q || text.includes(q)) && locationOK && sectorOK;
     });
-  }, [results, viewAllVacancies, query, locationFilter, sectorFilter]);
+  }, [results, viewAllVacancies, allVacanciesList, filterTab, applied, query, locationFilter, sectorFilter]);
 
   // Main Recommendation Request Triggered by Form
   const updateMatches = async e => {
@@ -637,18 +729,44 @@ export default function App() {
 
             {/* Results Area */}
             <section className="results-area">
+              {/* Real-time Live Feed Sync Status Banner */}
+              <div className="live-feed-banner">
+                <div className="live-feed-info">
+                  <span className="live-pulsing-badge">
+                    <span className="pulsing-dot" /> LIVE STREAM ACTIVE
+                  </span>
+                  <span className="live-feed-meta">
+                    <b>{liveStatus ? `${liveStatus.total_active_internships} Total Opportunities` : `${jobs.length} Roles`}</b>
+                    {liveStatus && <span> · <b>{liveStatus.live_streamed_count} Live Synced</b> (MCA PMIS, PSUs & Enterprise)</span>}
+                    {liveStatus?.sync_metadata?.last_synced_at && (
+                      <span style={{ opacity: 0.85 }}> · Synced {new Date(liveStatus.sync_metadata.last_synced_at).toLocaleTimeString()}</span>
+                    )}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="sync-live-btn"
+                  onClick={handleSyncFeed}
+                  disabled={syncingFeed}
+                  title="Fetch latest live vacancies and retrain AI recommendation model"
+                >
+                  <Icon name={syncingFeed ? "clock" : "spark"} size={13} />
+                  {syncingFeed ? "Updating & Retraining Model..." : "⚡ Sync Live Vacancies"}
+                </button>
+              </div>
+
               <div className="results-toolbar">
                 <div>
                   <div className="card-overline">CURATED OPPORTUNITIES</div>
                   <h2>{viewAllVacancies ? "All Authentic Live Vacancies" : "Ranked Recommendations"}</h2>
                   <p>
                     {viewAllVacancies
-                      ? "Browsing all 50 live vacancies across top Indian companies (TCS, Google, Tata Motors, L&T, HDFC Bank, etc.)"
+                      ? `Browsing all ${allVacanciesList.length || 70}+ live vacancies across Indian PSUs, MCA PMIS, and Top Tech Enterprises`
                       : results.length
                       ? "Personalized with trained Corpus TF-IDF + 45% Skill Overlap + Location + Sector"
                       : "Curating live vacancies for your student profile..."}
                   </p>
-                  <div style={{ display: "flex", gap: "6px", marginTop: "9px" }}>
+                  <div style={{ display: "flex", gap: "6px", marginTop: "9px", flexWrap: "wrap" }}>
                     <button
                       type="button"
                       className="gap-btn"
@@ -671,8 +789,46 @@ export default function App() {
                       }}
                       onClick={() => setViewAllVacancies(true)}
                     >
-                      <Icon name="briefcase" size={12} /> Browse All 50 Live Vacancies
+                      <Icon name="briefcase" size={12} /> Browse All {allVacanciesList.length || 70}+ Vacancies
                     </button>
+                    <button
+                      type="button"
+                      className="gap-btn"
+                      style={{
+                        background: filterTab === "live" ? "#047857" : "#ecfdf5",
+                        color: filterTab === "live" ? "#ffffff" : "#065f46",
+                        border: "1px solid #6ee7b7"
+                      }}
+                      onClick={() => setFilterTab(prev => prev === "live" ? "all" : "live")}
+                    >
+                      🟢 Live Only
+                    </button>
+                    <button
+                      type="button"
+                      className="gap-btn"
+                      style={{
+                        background: filterTab === "pm_scheme" ? "#4338ca" : "#eef2ff",
+                        color: filterTab === "pm_scheme" ? "#ffffff" : "#3730a3",
+                        border: "1px solid #c7d2fe"
+                      }}
+                      onClick={() => setFilterTab(prev => prev === "pm_scheme" ? "all" : "pm_scheme")}
+                    >
+                      🏛️ PM Scheme Only
+                    </button>
+                    {applied.length > 0 && (
+                      <button
+                        type="button"
+                        className="gap-btn"
+                        style={{
+                          background: filterTab === "applied" ? "#0f766e" : "#f0fdfa",
+                          color: filterTab === "applied" ? "#ffffff" : "#0d9488",
+                          border: "1px solid #99f6e4"
+                        }}
+                        onClick={() => setFilterTab(prev => prev === "applied" ? "all" : "applied")}
+                      >
+                        ✓ Applied ({applied.length})
+                      </button>
+                    )}
                   </div>
                 </div>
                 <div className="sort-control">
@@ -685,7 +841,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="result-summary">
+              <div className="result-summary" style={{ gridTemplateColumns: "repeat(4, 1fr)" }}>
                 <div>
                   <span className="summary-icon">
                     <Icon name="briefcase" size={17} />
@@ -706,6 +862,13 @@ export default function App() {
                   </span>
                   <b>{saved.length}</b>
                   <small>Saved roles</small>
+                </div>
+                <div>
+                  <span className="summary-icon" style={{ background: "#ecfdf5", color: "#059669" }}>
+                    <Icon name="check" size={17} />
+                  </span>
+                  <b>{applied.length}</b>
+                  <small>Applied roles</small>
                 </div>
               </div>
 
@@ -744,7 +907,15 @@ export default function App() {
                       >
                         <div className="job-card-top">
                           <div className={`company-logo logo-${index % 6}`}>{companyInitial(job.company)}</div>
-                          <span className="date-pill">{usingDemo ? "DEMO ROLE" : "MATCHED"}</span>
+                          {job.is_live && <span className="date-pill live-pill">LIVE ROLE</span>}
+                          {job.is_pm_scheme ? (
+                            <span className="date-pill pmis-pill">PM SCHEME</span>
+                          ) : !job.is_live ? (
+                            <span className="date-pill">{usingDemo ? "DEMO ROLE" : "VERIFIED"}</span>
+                          ) : null}
+                          {applied.includes(job.id) && (
+                            <span className="date-pill applied-pill">APPLIED ✓</span>
+                          )}
                           <button
                             className={`save-button ${saved.includes(job.id) ? "is-saved" : ""}`}
                             onClick={() => toggleSaved(job.id)}
@@ -806,9 +977,9 @@ export default function App() {
                         </div>
 
                         {/* Interactive Card Action Buttons */}
-                        <div className="card-actions-row">
+                        <div className="card-actions-row" style={{ flexWrap: "wrap", gap: "6px" }}>
                           <button className="gap-btn" onClick={e => openSkillGap(job, e)} title="Analyse skill gaps for this vacancy">
-                            <Icon name="target" size={13} /> Analyse Gap
+                            <Icon name="target" size={13} /> Gap
                           </button>
                           <button
                             className="gap-btn"
@@ -819,6 +990,13 @@ export default function App() {
                             }}
                           >
                             Details & XAI <Icon name="arrow" size={12} />
+                          </button>
+                          <button
+                            className={`gap-btn ${applied.includes(job.id) ? "applied-btn" : "apply-btn-primary"}`}
+                            onClick={e => handleApply(job, e)}
+                            title={`Redirect to ${job.portal_name || "Official Portal"}`}
+                          >
+                            {applied.includes(job.id) ? "Applied ✓" : "Apply ↗"}
                           </button>
                         </div>
                       </article>
@@ -1108,7 +1286,31 @@ export default function App() {
               </div>
             )}
 
-            <div style={{ marginTop: "20px", display: "flex", justifyContent: "space-between" }}>
+            {/* Direct Official Application Portal CTA */}
+            <div className="modal-apply-section">
+              <div>
+                <div style={{ fontSize: "9px", fontWeight: 700, color: "#64748b", textTransform: "uppercase" }}>
+                  Official Application Portal
+                </div>
+                <div style={{ fontSize: "12px", fontWeight: 700, color: "#1e293b", marginTop: "2px" }}>
+                  {selectedJob.portal_name || "Official Employer Careers Portal"}
+                </div>
+                <div style={{ fontSize: "9px", color: "#64748b", marginTop: "3px" }}>
+                  {applied.includes(selectedJob.id)
+                    ? "✓ You have recorded an application for this role on your dashboard."
+                    : "Direct redirect to verified employer / PMIS posting. Keep your resume ready."}
+                </div>
+              </div>
+              <button
+                className={`match-button ${applied.includes(selectedJob.id) ? "applied-btn" : "apply-btn-primary"}`}
+                style={{ width: "auto", padding: "9px 18px", fontSize: "11px" }}
+                onClick={e => handleApply(selectedJob, e)}
+              >
+                {applied.includes(selectedJob.id) ? "Revisit Portal ↗" : "Apply on Official Portal ↗"}
+              </button>
+            </div>
+
+            <div style={{ marginTop: "14px", display: "flex", justifyContent: "space-between" }}>
               <button className="gap-btn" onClick={() => toggleSaved(selectedJob.id)}>
                 <Icon name="bookmark" size={14} /> {saved.includes(selectedJob.id) ? "Remove Saved" : "Save Role"}
               </button>

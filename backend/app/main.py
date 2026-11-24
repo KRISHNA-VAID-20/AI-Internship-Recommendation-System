@@ -10,17 +10,32 @@ from pydantic import BaseModel, Field
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from backend.app.skill_normalizer import (
-    normalize_skill,
-    normalize_skills,
-    get_all_standard_skills
-)
-from backend.app.skill_gap_analyzer import analyze_skill_gap
-from backend.app.explanation_engine import generate_recommendation_explanation
-from backend.app.what_if_simulator import simulate_skill_acquisition
-from backend.app.roadmap_generator import generate_learning_roadmap
-from backend.app.database import init_db, get_db_connection, DB_FILE
-from backend.app.model_engine import model_engine
+try:
+    from app.skill_normalizer import (
+        normalize_skill,
+        normalize_skills,
+        get_all_standard_skills
+    )
+    from app.skill_gap_analyzer import analyze_skill_gap
+    from app.explanation_engine import generate_recommendation_explanation
+    from app.what_if_simulator import simulate_skill_acquisition
+    from app.roadmap_generator import generate_learning_roadmap
+    from app.database import init_db, get_db_connection, DB_FILE, get_sync_status
+    from app.model_engine import model_engine
+    from app.live_feed_service import live_feed_service
+except ImportError:
+    from backend.app.skill_normalizer import (
+        normalize_skill,
+        normalize_skills,
+        get_all_standard_skills
+    )
+    from backend.app.skill_gap_analyzer import analyze_skill_gap
+    from backend.app.explanation_engine import generate_recommendation_explanation
+    from backend.app.what_if_simulator import simulate_skill_acquisition
+    from backend.app.roadmap_generator import generate_learning_roadmap
+    from backend.app.database import init_db, get_db_connection, DB_FILE, get_sync_status
+    from backend.app.model_engine import model_engine
+    from backend.app.live_feed_service import live_feed_service
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_FILE = ROOT / "dataset" / "internships.json"
@@ -81,14 +96,12 @@ class ApplicationRequest(BaseModel):
 @app.on_event("startup")
 def startup():
     init_db()
+    live_feed_service.start_background_scheduler(interval_seconds=1800)
     model_engine.load_or_train()
 
 
 def load_internships() -> List[Dict[str, Any]]:
-    if not DATA_FILE.exists():
-        return []
-    with DATA_FILE.open(encoding="utf-8") as f:
-        return json.load(f)
+    return live_feed_service.get_combined_internships()
 
 
 def calculate_text_similarity(student: StudentProfile, internship: Dict[str, Any]) -> float:
@@ -487,3 +500,33 @@ def get_student_applications(student_name: str):
             "count": len(rows),
             "applications": [{"internship_id": r[0], "applied_at": r[1]} for r in rows]
         }
+
+
+@app.get("/api/internships/live-status")
+def get_live_internships_status():
+    """
+    Returns the real-time live synchronization health and dataset status.
+    """
+    combined = live_feed_service.get_combined_internships()
+    live_only = [x for x in combined if x.get("is_live")]
+    pm_scheme_count = len([x for x in combined if x.get("is_pm_scheme")])
+    return {
+        "status": "healthy",
+        "total_active_internships": len(combined),
+        "live_streamed_count": len(live_only),
+        "pm_scheme_count": pm_scheme_count,
+        "sync_metadata": get_sync_status()
+    }
+
+
+@app.post("/api/internships/sync")
+def trigger_live_sync():
+    """
+    Manually triggers real-time data ingestion across public tech APIs and official PMIS feeds,
+    updating SQLite and retraining the recommendation model.
+    """
+    result = live_feed_service.sync()
+    return {
+        "message": "Live feed synchronization completed successfully",
+        "result": result
+    }
