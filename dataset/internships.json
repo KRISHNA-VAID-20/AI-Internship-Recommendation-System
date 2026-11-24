@@ -29,7 +29,10 @@
       "ECE",
       "Data Science",
       "Any"
-    ]
+    ],
+    "apply_url": "https://careers.google.com/jobs/results/?q=internship",
+    "portal_name": "Google Careers Official Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 2,
@@ -59,7 +62,10 @@
       "Automobile",
       "Mechanical",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 3,
@@ -89,7 +95,10 @@
       "CSE",
       "ISE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://careers.jio.com/",
+    "portal_name": "Jio Careers Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 4,
@@ -117,7 +126,10 @@
       "CSE",
       "ISE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://careers.microsoft.com/v2/global/en/home.html",
+    "portal_name": "Microsoft Global Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 5,
@@ -147,7 +159,10 @@
       "EEE",
       "Robotics",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.bosch.in/careers/",
+    "portal_name": "Bosch Careers Official Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 6,
@@ -179,7 +194,10 @@
       "Commerce",
       "Economics",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.flipkartcareers.com/",
+    "portal_name": "Flipkart Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 7,
@@ -210,7 +228,10 @@
       "AIML",
       "CSE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 8,
@@ -239,7 +260,10 @@
       "Production",
       "AIML",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 9,
@@ -269,7 +293,10 @@
       "ISE",
       "Statistics",
       "Any"
-    ]
+    ],
+    "apply_url": "https://careers.swiggy.com/",
+    "portal_name": "Swiggy Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 10,
@@ -298,7 +325,10 @@
       "Management",
       "CSE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 11,
@@ -328,7 +358,10 @@
       "AIML",
       "IT",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 12,
@@ -359,7 +392,10 @@
       "AIML",
       "ECE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://razorpay.com/jobs/",
+    "portal_name": "Razorpay Official Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 13,
@@ -389,7 +425,10 @@
       "AIML",
       "IT",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.zomato.com/careers",
+    "portal_name": "Zomato Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 14,
@@ -420,7 +459,10 @@
       "ECE",
       "EEE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 15,
@@ -451,7 +493,10 @@
       "IT",
       "ECE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.zoho.com/careers/",
+    "portal_name": "Zoho Official Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 16,
@@ -480,7 +525,10 @@
       "ISE",
       "AIML",
       "Any"
-    ]
+    ],
+    "apply_url": "https://cred.club/careers",
+    "portal_name": "CRED Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 17,
@@ -510,7 +558,10 @@
       "AIML",
       "ECE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.phonepe.com/careers/",
+    "portal_name": "PhonePe Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 18,
@@ -540,7 +591,10 @@
       "EEE",
       "IT",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.amazon.jobs/en/job_categories/student-programs",
+    "portal_name": "Amazon Student Programs Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 19,
@@ -569,7 +623,10 @@
       "IT",
       "ECE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://zerodha.com/careers",
+    "portal_name": "Zerodha Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 20,
@@ -598,7 +655,10 @@
       "ECE",
       "EEE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 21,
@@ -629,7 +689,10 @@
       "ECE",
       "EEE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 22,
@@ -657,7 +720,10 @@
       "ISE",
       "Cybersecurity",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 23,
@@ -686,7 +752,10 @@
       "ISE",
       "Telecommunication",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.cisco.com/c/en/us/about/careers.html",
+    "portal_name": "Cisco Global Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 24,
@@ -715,7 +784,10 @@
       "ISE",
       "IT",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 25,
@@ -744,7 +816,10 @@
       "Automobile",
       "CSE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 26,
@@ -772,7 +847,10 @@
       "EEE",
       "VLSI",
       "Any"
-    ]
+    ],
+    "apply_url": "https://jobs.intel.com/en/student-and-graduates",
+    "portal_name": "Intel Student Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 27,
@@ -801,7 +879,10 @@
       "CSE",
       "Instrumentation",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 28,
@@ -829,7 +910,10 @@
       "Mechanical",
       "Automobile",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 29,
@@ -858,7 +942,10 @@
       "CSE",
       "Humanities",
       "Any"
-    ]
+    ],
+    "apply_url": "https://careers.swiggy.com/",
+    "portal_name": "Swiggy Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 30,
@@ -885,7 +972,10 @@
       "Design",
       "CSE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://careers.adobe.com/us/en/student-careers",
+    "portal_name": "Adobe University Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 31,
@@ -907,7 +997,10 @@
     ],
     "eligible_branches": [
       "Any"
-    ]
+    ],
+    "apply_url": "https://zerodha.com/careers",
+    "portal_name": "Zerodha Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 32,
@@ -936,7 +1029,10 @@
       "ISE",
       "IT",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.oracle.com/in/corporate/careers/",
+    "portal_name": "Oracle Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 33,
@@ -964,7 +1060,10 @@
       "ISE",
       "AIML",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.infoedge.in/careers/",
+    "portal_name": "Info Edge Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 34,
@@ -992,7 +1091,10 @@
       "Mechanical",
       "CSE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 35,
@@ -1021,7 +1123,10 @@
       "Instrumentation",
       "CSE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 36,
@@ -1052,7 +1157,10 @@
       "CSE",
       "Pharmacy",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 37,
@@ -1081,7 +1189,10 @@
       "Banking",
       "CSE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 38,
@@ -1111,7 +1222,10 @@
       "CSE",
       "Economics",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 39,
@@ -1139,7 +1253,10 @@
       "CSE",
       "Commerce",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 40,
@@ -1168,7 +1285,10 @@
       "CSE",
       "EEE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.qualcomm.com/company/careers",
+    "portal_name": "Qualcomm Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 41,
@@ -1197,7 +1317,10 @@
       "Telecommunication",
       "Civil",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 42,
@@ -1226,7 +1349,10 @@
       "ISE",
       "AIML",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.postman.com/company/careers/",
+    "portal_name": "Postman Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 43,
@@ -1254,7 +1380,10 @@
       "ISE",
       "AIML",
       "Any"
-    ]
+    ],
+    "apply_url": "https://groww.in/careers",
+    "portal_name": "Groww Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 44,
@@ -1281,7 +1410,10 @@
       "ISE",
       "ECE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.cloudflare.com/careers/",
+    "portal_name": "Cloudflare Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 45,
@@ -1308,7 +1440,10 @@
       "CSE",
       "ISE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://hasura.io/careers/",
+    "portal_name": "Hasura Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 46,
@@ -1336,7 +1471,10 @@
       "Mechanical",
       "Instrumentation",
       "Any"
-    ]
+    ],
+    "apply_url": "https://new.abb.com/careers",
+    "portal_name": "ABB Global Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 47,
@@ -1364,7 +1502,10 @@
       "Production",
       "Metallurgy",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 48,
@@ -1391,7 +1532,10 @@
       "Industrial",
       "Commerce",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   },
   {
     "id": 49,
@@ -1420,7 +1564,10 @@
       "CSE",
       "ISE",
       "Any"
-    ]
+    ],
+    "apply_url": "https://www.persistent.com/careers/",
+    "portal_name": "Persistent Systems Careers Portal",
+    "is_pm_scheme": false
   },
   {
     "id": 50,
@@ -1448,6 +1595,9 @@
       "CSE",
       "Biomedical",
       "Any"
-    ]
+    ],
+    "apply_url": "https://pminternship.mca.gov.in/",
+    "portal_name": "PM Internship Scheme (PMIS) Portal",
+    "is_pm_scheme": true
   }
 ]

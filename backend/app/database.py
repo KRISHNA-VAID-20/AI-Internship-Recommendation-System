@@ -50,6 +50,17 @@ def init_db():
             )
         """)
 
+        # New table for student application tracking
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS applied_internships (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                student_name TEXT NOT NULL,
+                internship_id INTEGER NOT NULL,
+                applied_at TEXT NOT NULL,
+                UNIQUE(student_name, internship_id)
+            )
+        """)
+
         con.commit()
 
 

@@ -564,3 +564,44 @@ body{background:#edf0f4;background-attachment:initial}
   color: #f59e0b;
   font-weight: 800;
 }
+
+/* Apply Button and Application Status Badges */
+.apply-btn-primary {
+  background: #10b981 !important;
+  color: white !important;
+  border-color: #059669 !important;
+  font-weight: 700 !important;
+  text-decoration: none;
+}
+
+.apply-btn-primary:hover {
+  background: #059669 !important;
+  transform: translateY(-1px);
+}
+
+.applied-btn {
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+  border-color: #a7f3d0 !important;
+  font-weight: 700 !important;
+}
+
+.pmis-pill {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+  border-color: #c7d2fe !important;
+  font-weight: 700 !important;
+}
+
+.modal-apply-section {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 18px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}

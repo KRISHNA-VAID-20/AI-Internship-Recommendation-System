@@ -73,6 +73,11 @@ class ProgressRequest(BaseModel):
     completed: bool
 
 
+class ApplicationRequest(BaseModel):
+    student_name: str
+    internship_id: int
+
+
 @app.on_event("startup")
 def startup():
     init_db()
@@ -430,3 +435,55 @@ def get_profile(profile_id: int):
         "profile": json.loads(row[2]),
         "created_at": row[3],
     }
+
+
+@app.post("/api/apply")
+def apply_for_internship(payload: ApplicationRequest):
+    """
+    Records a student's application to an internship and returns official portal redirect details.
+    """
+    data = load_internships()
+    internship = next((x for x in data if x["id"] == payload.internship_id), None)
+    if not internship:
+        raise HTTPException(status_code=404, detail="Internship not found")
+
+    applied_at = datetime.now(timezone.utc).isoformat()
+    with get_db_connection() as con:
+        con.execute(
+            """
+            INSERT INTO applied_internships (student_name, internship_id, applied_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(student_name, internship_id) DO UPDATE SET
+                applied_at = excluded.applied_at
+            """,
+            (payload.student_name, payload.internship_id, applied_at)
+        )
+        con.commit()
+
+    return {
+        "status": "applied",
+        "student_name": payload.student_name,
+        "internship_id": payload.internship_id,
+        "title": internship.get("title"),
+        "company": internship.get("company"),
+        "apply_url": internship.get("apply_url", "https://pminternship.mca.gov.in/"),
+        "portal_name": internship.get("portal_name", "PM Internship Scheme (PMIS) Portal"),
+        "applied_at": applied_at
+    }
+
+
+@app.get("/api/applications/{student_name}")
+def get_student_applications(student_name: str):
+    """
+    Retrieves the list of internships a student has officially applied to.
+    """
+    with get_db_connection() as con:
+        rows = con.execute(
+            "SELECT internship_id, applied_at FROM applied_internships WHERE student_name = ?",
+            (student_name,)
+        ).fetchall()
+        return {
+            "student_name": student_name,
+            "count": len(rows),
+            "applications": [{"internship_id": r[0], "applied_at": r[1]} for r in rows]
+        }
