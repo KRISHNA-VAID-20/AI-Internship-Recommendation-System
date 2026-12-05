@@ -1,4 +1,4 @@
-# InternMatch AI 2.0 — Intelligent Internship Recommendation & Skill Adaptation System
+# Ai Based internship Recommendation System
 
 An advanced full-stack AI-powered internship discovery, skill gap analysis, counterfactual simulation, and personalized learning adaptation platform built with React, FastAPI, SQLite, and scikit-learn.
 
